@@ -3,45 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#3B82F6">
-    <meta name="description" content="บันทึก prompt สำหรับสั่ง AI สร้างเสื้อผ้า">
     <title>🤖 AI Prompt Manager</title>
     <link rel="manifest" href="manifest.json">
-    <link rel="icon" type="image/png" sizes="192x192" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%233B82F6' width='192' height='192'/><text x='50%' y='50%' font-size='100' dominant-baseline='middle' text-anchor='middle' fill='white'>🤖</text></svg>">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%233B82F6' width='192' height='192'/><text x='50%' y='50%' font-size='100' dominant-baseline='middle' text-anchor='middle' fill='white'>🤖</text></svg>">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-
+        
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background: linear-gradient(135deg, #f0f9ff 0%, #f3e8ff 100%);
             color: #1f2937;
-            line-height: 1.6;
+            min-height: 100vh;
         }
-
+        
         header {
             background: white;
-            border-bottom: 1px solid #e5e7eb;
-            padding: 1.5rem 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
             position: sticky;
             top: 0;
             z-index: 10;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
         }
-
-        header > div {
+        
+        .container {
             max-width: 1200px;
             margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 1rem;
         }
-
+        
         h1 {
             font-size: 24px;
             background: linear-gradient(135deg, #3b82f6, #8b5cf6);
@@ -49,13 +43,13 @@
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-
-        .header-info {
+        
+        .header-text {
             font-size: 12px;
             color: #6b7280;
         }
-
-        button {
+        
+        .btn {
             padding: 0.5rem 1rem;
             border: none;
             border-radius: 6px;
@@ -63,102 +57,24 @@
             font-size: 14px;
             font-weight: 500;
             transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
         }
-
+        
         .btn-primary {
             background: linear-gradient(135deg, #3b82f6, #8b5cf6);
             color: white;
         }
-
+        
         .btn-primary:hover {
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
         }
-
-        .btn-success {
-            background: #10b981;
-            color: white;
-        }
-
-        .btn-success:hover {
-            background: #059669;
-        }
-
-        .btn-success:disabled {
-            background: #d1d5db;
-            cursor: not-allowed;
-        }
-
+        
         main {
             max-width: 1200px;
             margin: 2rem auto;
             padding: 0 1rem;
         }
-
-        .upload-section {
-            background: white;
-            border-radius: 12px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-        }
-
-        .upload-area {
-            border: 2px dashed #60a5fa;
-            border-radius: 8px;
-            padding: 2rem;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.2s;
-            background: #eff6ff;
-        }
-
-        .upload-area:hover {
-            border-color: #3b82f6;
-            background: #dbeafe;
-        }
-
-        .upload-area input {
-            display: none;
-        }
-
-        .upload-icon {
-            font-size: 32px;
-            margin-bottom: 0.5rem;
-        }
-
-        .upload-area p {
-            margin: 0.5rem 0;
-        }
-
-        .upload-area .label {
-            font-weight: 500;
-            color: #1f2937;
-        }
-
-        .upload-area .hint {
-            font-size: 12px;
-            color: #6b7280;
-        }
-
-        .stats {
-            margin: 2rem 0;
-            padding: 1rem;
-            background: #f3f4f6;
-            border-radius: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .stats-count {
-            font-weight: 600;
-            color: #1f2937;
-        }
-
+        
         .empty-state {
             background: white;
             border-radius: 12px;
@@ -166,85 +82,61 @@
             text-align: center;
             box-shadow: 0 1px 3px rgba(0,0,0,0.1);
         }
-
+        
         .empty-icon {
             font-size: 64px;
             margin-bottom: 1rem;
         }
-
+        
         .empty-state p {
             color: #6b7280;
             margin: 0.5rem 0;
         }
-
+        
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 1.5rem;
             margin: 2rem 0;
         }
-
+        
         .card {
             background: white;
             border-radius: 12px;
             overflow: hidden;
             box-shadow: 0 1px 3px rgba(0,0,0,0.1);
             transition: all 0.2s;
-            display: flex;
-            flex-direction: column;
         }
-
+        
         .card:hover {
             box-shadow: 0 4px 12px rgba(0,0,0,0.15);
             transform: translateY(-2px);
         }
-
+        
         .card-image {
             width: 100%;
             aspect-ratio: 2/3;
             background: #f3f4f6;
             overflow: hidden;
-            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
         }
-
+        
         .card-image img {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
-
-        .card-image-placeholder {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            height: 100%;
-            font-size: 48px;
-        }
-
-        .card-badge {
-            position: absolute;
-            top: 8px;
-            left: 8px;
-            background: rgba(0,0,0,0.7);
-            color: white;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-size: 12px;
-            font-weight: 600;
-        }
-
+        
         .card-content {
             padding: 1rem;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
         }
-
+        
         .card-prompt {
             font-size: 12px;
             color: #4b5563;
-            flex: 1;
             margin-bottom: 1rem;
             line-height: 1.4;
             max-height: 100px;
@@ -252,54 +144,45 @@
             display: -webkit-box;
             -webkit-line-clamp: 4;
             -webkit-box-orient: vertical;
-            font-family: 'Courier New', monospace;
             background: #f9fafb;
             padding: 0.5rem;
             border-radius: 4px;
+            font-family: 'Courier New', monospace;
         }
-
+        
         .card-actions {
             display: flex;
             gap: 0.5rem;
         }
-
+        
         .card-actions button {
             flex: 1;
             padding: 0.5rem;
             font-size: 12px;
         }
-
+        
         .btn-copy {
             background: #3b82f6;
             color: white;
         }
-
+        
         .btn-copy:hover {
             background: #2563eb;
         }
-
+        
         .btn-copy.copied {
             background: #10b981;
         }
-
-        .btn-edit {
-            background: #e5e7eb;
-            color: #374151;
-        }
-
-        .btn-edit:hover {
-            background: #d1d5db;
-        }
-
+        
         .btn-delete {
             background: #ef4444;
             color: white;
         }
-
+        
         .btn-delete:hover {
             background: #dc2626;
         }
-
+        
         .modal {
             display: none;
             position: fixed;
@@ -313,11 +196,11 @@
             justify-content: center;
             padding: 1rem;
         }
-
+        
         .modal.active {
             display: flex;
         }
-
+        
         .modal-content {
             background: white;
             border-radius: 12px;
@@ -327,7 +210,7 @@
             overflow-y: auto;
             box-shadow: 0 20px 25px rgba(0,0,0,0.15);
         }
-
+        
         .modal-header {
             padding: 1.5rem;
             border-bottom: 1px solid #e5e7eb;
@@ -335,33 +218,33 @@
             justify-content: space-between;
             align-items: center;
         }
-
+        
         .modal-body {
             padding: 1.5rem;
             display: flex;
             flex-direction: column;
             gap: 1rem;
         }
-
+        
         .modal-footer {
             padding: 1.5rem;
             border-top: 1px solid #e5e7eb;
             display: flex;
             gap: 1rem;
         }
-
+        
         .form-group {
             display: flex;
             flex-direction: column;
             gap: 0.5rem;
         }
-
+        
         .form-group label {
             font-weight: 500;
             font-size: 14px;
             color: #374151;
         }
-
+        
         input[type="text"],
         textarea {
             padding: 0.75rem;
@@ -369,22 +252,40 @@
             border-radius: 6px;
             font-size: 14px;
             font-family: inherit;
-            transition: border-color 0.2s;
         }
-
+        
         input[type="text"]:focus,
         textarea:focus {
             outline: none;
             border-color: #3b82f6;
             box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
         }
-
+        
         textarea {
             resize: vertical;
             min-height: 150px;
             font-family: 'Courier New', monospace;
         }
-
+        
+        .upload-area {
+            border: 2px dashed #60a5fa;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #eff6ff;
+        }
+        
+        .upload-area:hover {
+            border-color: #3b82f6;
+            background: #dbeafe;
+        }
+        
+        .upload-area input {
+            display: none;
+        }
+        
         .image-preview {
             position: relative;
             border-radius: 8px;
@@ -392,13 +293,13 @@
             aspect-ratio: 2/3;
             background: #f3f4f6;
         }
-
+        
         .image-preview img {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
-
+        
         .image-preview .remove-btn {
             position: absolute;
             top: 8px;
@@ -411,39 +312,8 @@
             border-radius: 50%;
             cursor: pointer;
             font-size: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.2s;
         }
-
-        .image-preview .remove-btn:hover {
-            background: #dc2626;
-        }
-
-        .image-upload-label {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            border: 2px dashed #60a5fa;
-            border-radius: 8px;
-            padding: 2rem 1rem;
-            cursor: pointer;
-            transition: all 0.2s;
-            background: #eff6ff;
-            text-align: center;
-        }
-
-        .image-upload-label:hover {
-            border-color: #3b82f6;
-            background: #dbeafe;
-        }
-
-        .image-upload-label input {
-            display: none;
-        }
-
+        
         footer {
             background: white;
             border-top: 1px solid #e5e7eb;
@@ -453,70 +323,25 @@
             color: #6b7280;
             font-size: 12px;
         }
-
-        .offline-indicator {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: white;
-            border: 1px solid #e5e7eb;
+        
+        .stats {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: #f3f4f6;
             border-radius: 8px;
-            padding: 0.75rem 1rem;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            font-size: 12px;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            z-index: 50;
-        }
-
-        .offline-indicator.offline {
-            background: #fef2f2;
-            border-color: #fecaca;
-        }
-
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #10b981;
-        }
-
-        .offline-indicator.offline .status-dot {
-            background: #ef4444;
-        }
-
-        @media (max-width: 768px) {
-            header > div {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            h1 {
-                font-size: 20px;
-            }
-
-            .grid {
-                grid-template-columns: 1fr;
-            }
-
-            .modal-content {
-                max-width: 95vw;
-            }
+            font-weight: 600;
+            color: #1f2937;
         }
     </style>
 </head>
 <body>
     <header>
-        <div>
+        <div class="container">
             <div>
                 <h1>🤖 AI Prompt Manager</h1>
-                <p class="header-info">บันทึก prompt สำหรับสั่ง AI สร้างเสื้อผ้า</p>
+                <p class="header-text">บันทึก prompt สำหรับสั่ง AI สร้างเสื้อผ้า</p>
             </div>
-            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                <button class="btn-success" id="exportBtn" onclick="exportData()">📥 ส่งออก</button>
-                <button class="btn-primary" onclick="openForm()">➕ เพิ่ม Prompt</button>
-            </div>
+            <button class="btn btn-primary" onclick="openForm()">➕ เพิ่ม Prompt</button>
         </div>
     </header>
 
@@ -535,17 +360,15 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h2 id="formTitle">✨ เพิ่ม Prompt ใหม่</h2>
-                <button onclick="closeForm()" style="background: none; border: none; font-size: 24px; cursor: pointer; padding: 0;">✕</button>
+                <button onclick="closeForm()" style="background: none; border: none; font-size: 24px; cursor: pointer;">✕</button>
             </div>
             <div class="modal-body">
                 <div class="form-group">
                     <label>📷 รูปตัวอย่าง (2:3 ratio)</label>
                     <div id="imagePreview"></div>
-                    <label class="image-upload-label">
-                        <div>
-                            <div style="font-size: 24px; margin-bottom: 0.5rem;">📸</div>
-                            <p style="margin: 0; font-weight: 500;">คลิกหรือลากรูป</p>
-                        </div>
+                    <label class="upload-area">
+                        <div style="font-size: 24px; margin-bottom: 0.5rem;">📸</div>
+                        <p style="margin: 0; font-weight: 500;">คลิกหรือลากรูป</p>
                         <input type="file" accept="image/*" onchange="handleImageUpload(event)">
                     </label>
                 </div>
@@ -555,26 +378,22 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn-edit" onclick="closeForm()" style="flex: 1;">ยกเลิก</button>
-                <button class="btn-primary" onclick="savePrompt()" style="flex: 1;">บันทึก</button>
+                <button class="btn" style="flex: 1; background: #e5e7eb; color: #374151;" onclick="closeForm()">ยกเลิก</button>
+                <button class="btn btn-primary" style="flex: 1;" onclick="savePrompt()">บันทึก</button>
             </div>
         </div>
     </div>
 
     <footer>
-        💾 ข้อมูลจะเก็บไว้ในเบราว์เซอร์ได้มากถึง 100+ MB | 📤 Copy prompt เพื่อใช้กับ AI | 🌐 ใช้ได้ Offline
+        💾 ข้อมูลจะเก็บไว้ในเบราว์เซอร์ได้มากถึง 100+ MB | 📋 Copy prompt เพื่อใช้กับ AI | 🌐 ใช้ได้ Offline
     </footer>
 
-    <div class="offline-indicator" id="offlineIndicator">
-        <span class="status-dot"></span>
-        <span id="statusText">Online</span>
-    </div>
-
     <script>
-        // ===== DATABASE =====
         const DB_NAME = 'AIPrompts_PWA';
         const STORE_NAME = 'prompts';
         let db;
+        let formData = { image: null, prompt: '' };
+        let editingId = null;
 
         // Open IndexedDB
         function openDB() {
@@ -594,10 +413,7 @@
             });
         }
 
-        // ===== FORM MANAGEMENT =====
-        let formData = { image: null, prompt: '' };
-        let editingId = null;
-
+        // Form functions
         function openForm() {
             formData = { image: null, prompt: '' };
             editingId = null;
@@ -662,7 +478,13 @@
             };
         }
 
-        // ===== DISPLAY =====
+        function findPrompt(id) {
+            const transaction = db.transaction([STORE_NAME], 'readonly');
+            const store = transaction.objectStore(STORE_NAME);
+            const request = store.get(id);
+            return request.result;
+        }
+
         async function loadPrompts() {
             if (!db) return;
 
@@ -676,13 +498,6 @@
             };
         }
 
-        function findPrompt(id) {
-            const transaction = db.transaction([STORE_NAME], 'readonly');
-            const store = transaction.objectStore(STORE_NAME);
-            const request = store.get(id);
-            return request.result;
-        }
-
         function renderPrompts(prompts) {
             const container = document.getElementById('promptsContainer');
             
@@ -694,16 +509,11 @@
                         <p>คลิกปุ่ม "เพิ่ม Prompt" เพื่อเริ่มต้น</p>
                     </div>
                 `;
-                document.getElementById('exportBtn').disabled = true;
                 return;
             }
 
-            document.getElementById('exportBtn').disabled = false;
-
             let html = `
-                <div class="stats">
-                    <span class="stats-count">📦 ทั้งหมด ${prompts.length} prompt</span>
-                </div>
+                <div class="stats">📦 ทั้งหมด ${prompts.length} prompt</div>
                 <div class="grid">
             `;
 
@@ -711,20 +521,13 @@
                 html += `
                     <div class="card">
                         <div class="card-image">
-                            ${item.image ? `
-                                <img src="${item.image}" alt="ตัวอย่าง">
-                                <div class="card-badge">#${index + 1}</div>
-                            ` : `
-                                <div class="card-image-placeholder">📸</div>
-                                <div class="card-badge">#${index + 1}</div>
-                            `}
+                            ${item.image ? `<img src="${item.image}" alt="ตัวอย่าง">` : '📸'}
                         </div>
                         <div class="card-content">
-                            <div class="card-prompt">${escapeHtml(item.prompt)}</div>
+                            <div class="card-prompt">${item.prompt}</div>
                             <div class="card-actions">
-                                <button class="btn-copy" onclick="copyPrompt('${item.id}', this)">📋 Copy</button>
-                                <button class="btn-edit" onclick="editPrompt('${item.id}')">✏️ แก้ไข</button>
-                                <button class="btn-delete" onclick="deletePrompt('${item.id}')">🗑️ ลบ</button>
+                                <button class="btn btn-copy" onclick="copyPrompt('${item.id}', this)">📋 Copy</button>
+                                <button class="btn btn-delete" onclick="deletePrompt('${item.id}')">🗑️ ลบ</button>
                             </div>
                         </div>
                     </div>
@@ -733,30 +536,6 @@
 
             html += `</div>`;
             container.innerHTML = html;
-        }
-
-        function escapeHtml(text) {
-            const div = document.createElement('div');
-            div.textContent = text;
-            return div.innerHTML;
-        }
-
-        function editPrompt(id) {
-            const transaction = db.transaction([STORE_NAME], 'readonly');
-            const store = transaction.objectStore(STORE_NAME);
-            const request = store.get(parseInt(id));
-
-            request.onsuccess = () => {
-                const item = request.result;
-                if (item) {
-                    formData = { image: item.image, prompt: item.prompt };
-                    editingId = parseInt(id);
-                    document.getElementById('formTitle').textContent = '✏️ แก้ไข Prompt';
-                    document.getElementById('promptInput').value = item.prompt;
-                    updateImagePreview();
-                    document.getElementById('formModal').classList.add('active');
-                }
-            };
         }
 
         function deletePrompt(id) {
@@ -792,67 +571,17 @@
             };
         }
 
-        function exportData() {
-            const transaction = db.transaction([STORE_NAME], 'readonly');
-            const store = transaction.objectStore(STORE_NAME);
-            const request = store.getAll();
-
-            request.onsuccess = () => {
-                const prompts = request.result.map(p => ({
-                    prompt: p.prompt,
-                    createdAt: new Date(p.createdAt).toLocaleString('th-TH'),
-                    hasImage: !!p.image
-                }));
-
-                const json = JSON.stringify(prompts, null, 2);
-                const blob = new Blob([json], { type: 'application/json' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `prompts-${new Date().toISOString().split('T')[0]}.json`;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-            };
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js')
+                .then(reg => console.log('Service Worker registered'))
+                .catch(err => console.log('Service Worker registration failed'));
         }
 
-        // ===== OFFLINE STATUS =====
-        function updateOnlineStatus() {
-            const indicator = document.getElementById('offlineIndicator');
-            const statusText = document.getElementById('statusText');
-            
-            if (navigator.onLine) {
-                indicator.classList.remove('offline');
-                statusText.textContent = 'Online';
-            } else {
-                indicator.classList.add('offline');
-                statusText.textContent = 'Offline';
-            }
-        }
-
-        window.addEventListener('online', updateOnlineStatus);
-        window.addEventListener('offline', updateOnlineStatus);
-
-        // ===== INIT =====
+        // Init
         async function init() {
             await openDB();
             loadPrompts();
-            updateOnlineStatus();
-
-            // Register Service Worker
-            if ('serviceWorker' in navigator) {
-                navigator.serviceWorker.register('service-worker.js')
-                    .then(reg => console.log('Service Worker registered'))
-                    .catch(err => console.log('Service Worker registration failed:', err));
-            }
-
-            // Install prompt for PWA
-            let deferredPrompt;
-            window.addEventListener('beforeinstallprompt', (e) => {
-                e.preventDefault();
-                deferredPrompt = e;
-            });
         }
 
         init();
